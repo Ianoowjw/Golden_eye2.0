@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Golden Eye Security Agency – Integrated Management System</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f1ea;--card:#fff;--tx:#14213d;--mut:#667085;--bd:#e3dfd2;--gold:#c9a227;--gold2:#e8c55b;--navy:#0b1730;--navy2:#13264d;--red:#c0392b;--grn:#1e8449;--inp:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a1226;--card:#111d3a;--tx:#eef1f8;--mut:#9aa7c4;--bd:#223158;--inp:#0b1630}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a1226;--card:#111d3a;--tx:#eef1f8;--mut:#9aa7c4;--bd:#223158;--inp:#0b1630}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.hide{display:none!important}
+/* login */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+background:radial-gradient(circle at 20% 15%,rgba(201,162,39,.28),transparent 45%),radial-gradient(circle at 85% 85%,rgba(232,197,91,.15),transparent 45%),linear-gradient(135deg,#050b1a,#0b1730 55%,#13264d);position:relative;overflow:hidden}
+#login::before{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 4 52 14v14c0 14-10 24-22 28C18 52 8 42 8 28V14z' fill='none' stroke='%23e8c55b' stroke-width='1.5'/%3E%3C/svg%3E")}
+.lbox{position:relative;width:100%;max-width:400px;background:rgba(11,23,48,.88);border:1px solid rgba(232,197,91,.35);border-radius:18px;padding:32px 28px;color:#eef1f8;box-shadow:0 20px 60px rgba(0,0,0,.5);backdrop-filter:blur(6px)}
+.lbox h1{font-size:19px;margin:12px 0 2px;text-align:center;letter-spacing:.5px;color:var(--gold2)}
+.lbox p{margin:0 0 20px;text-align:center;color:#9aa7c4;font-size:13px}
+.lbox svg{display:block;margin:auto}
+label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.4px}
+.lbox label{color:#b9c4de}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:9px;background:var(--inp)}
+.lbox input{background:#0b1630;border-color:#2a3b66;color:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0}
+.btn{border:0;border-radius:9px;padding:10px 16px;font-weight:600;cursor:pointer;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1400}
+.btn.s{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.btn.d{background:var(--red);color:#fff}
+.btn.sm{padding:5px 10px;font-size:12.5px}
+.lbox .btn{width:100%;margin-top:18px}
+#lerr{color:#ff8a7a;font-size:13px;min-height:18px;margin-top:10px;text-align:center}
+/* app */
+#app{display:flex;min-height:100vh}
+aside{width:236px;background:linear-gradient(180deg,var(--navy),var(--navy2));color:#dbe3f5;padding:16px 10px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto;flex-shrink:0}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 16px;border-bottom:1px solid rgba(232,197,91,.25);margin-bottom:10px}
+.brand b{color:var(--gold2);font-size:14px;line-height:1.2;display:block}
+.brand small{color:#8fa0c6;font-size:11px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:9px 12px;border-radius:8px;cursor:pointer;margin:1px 0}
+nav button:hover{background:rgba(255,255,255,.07)}
+nav button.on{background:rgba(232,197,91,.18);color:var(--gold2);font-weight:600}
+main{flex:1;min-width:0;padding:22px 26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h2{margin:0;font-size:22px}
+.who{font-size:13px;color:var(--mut)}
+.menu{display:none}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.stat{border-left:4px solid var(--gold)}
+.stat b{font-size:28px;display:block}
+.stat span{color:var(--mut);font-size:13px}
+.bar{height:10px;border-radius:6px;background:var(--bd);overflow:hidden;margin:4px 0 12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{font-size:12px;text-transform:uppercase;color:var(--mut);letter-spacing:.4px}
+.tag{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--bd)}
+.tag.g{background:rgba(30,132,73,.18);color:var(--grn)}.tag.r{background:rgba(192,57,43,.18);color:var(--red)}.tag.y{background:rgba(201,162,39,.22);color:#9a7b0a}
+.bar2{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.bar2 input{max-width:280px}
+#modal{position:fixed;inset:0;background:rgba(5,11,26,.65);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+#modal .card{width:100%;max-width:520px;max-height:90vh;overflow:auto}
+.checks label{display:flex;gap:8px;align-items:center;text-transform:none;font-size:14px;color:var(--tx);margin:5px 0;font-weight:400}
+.checks input{width:auto}
+.empty{text-align:center;color:var(--mut);padding:26px}
+@media(max-width:800px){
+aside{position:fixed;left:-260px;z-index:40;transition:left .2s;top:0}aside.open{left:0}
+.menu{display:inline-block}main{padding:16px}}
+@media print{aside,.top .btn,.bar2,.menu{display:none!important}main{padding:0}}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--navy);color:var(--gold2);border:1px solid rgba(232,197,91,.4);padding:10px 18px;border-radius:10px;z-index:90;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px}
+.qa{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.act{list-style:none;margin:10px 0 0;padding:0;font-size:13px}.act li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--bd)}.act li:last-child{border:0}.act span{color:var(--mut);white-space:nowrap}
+.note{border-left:4px solid var(--gold);background:rgba(201,162,39,.12);padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:14px}
+.mods{columns:2 260px;margin:8px 0 0;padding-left:18px;font-size:14px}
+button:focus-visible,a:focus-visible,nav button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+label.sh{display:flex;gap:8px;align-items:center;text-transform:none;font-weight:400;font-size:13px;margin:6px 0 0;cursor:pointer}.sh input{width:auto}
+</style>
+</head>
+<body>
+
+<div id="login">
+ <form class="lbox" id="lf" autocomplete="off">
+  <svg id="lg" width="84" height="84" viewBox="0 0 100 100"></svg>
+  <h1>GOLDEN EYE SECURITY AGENCY</h1>
+  <p>Company Inc. · Integrated Management System</p>
+  <label for="lu">Username</label><input id="lu" required autocomplete="username">
+  <label for="lp">Password</label><input id="lp" type="password" required autocomplete="current-password">
+  <button class="btn" type="submit">Sign in</button>
+  <div id="lerr"></div>
+  <p style="margin:14px 0 0;text-align:center;font-size:13px;color:#9aa7c4">No account yet? <a href="#" id="tosu" style="color:#e8c55b">Sign up</a></p>
+ </form>
+</div>
+
+<div id="app" class="hide">
+ <aside id="side">
+  <div class="brand"><svg id="lg2" width="42" height="42" viewBox="0 0 100 100"></svg><div><b>GOLDEN EYE</b><small>Security Agency Co. Inc.</small></div></div>
+  <nav id="nav"></nav>
+  <div style="margin-top:auto;padding:10px 8px 0;font-size:12px;color:#8fa0c6" id="who2"></div>
+  <button class="btn s sm" style="margin:8px 8px 0" id="theme">Switch theme</button>
+  <button class="btn s sm" style="margin:8px" id="out">Sign out</button>
+ </aside>
+ <main>
+  <div class="top"><div><button class="btn s sm menu" id="mb">☰ Menu</button> <h2 id="title" style="display:inline-block;margin-left:6px"></h2></div><div class="who" id="who"></div></div>
+  <div id="view"></div>
+ </main>
+</div>
+<div id="modal" class="hide"><div class="card" id="mc"></div></div>
+
+<script>
+const SALT="GESA-IMS-2026|", AU="903dba280084c41a0e52ec4c8d0ad70678e2bfd09a7445b88f6e6d1366aed759", AP="47c024a9a940dd30672b92bb6de523f99205dee5ead2dba317eb36bc570bfcdb";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LOGO=`<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8c55b"/><stop offset="1" stop-color="#b8901a"/></linearGradient></defs><path d="M50 4 90 18v30c0 24-17 40-40 48C27 88 10 72 10 48V18z" fill="#0b1730" stroke="url(#gg)" stroke-width="4"/><path d="M18 50c9-14 20-21 32-21s23 7 32 21c-9 14-20 21-32 21S27 64 18 50z" fill="none" stroke="url(#gg)" stroke-width="3.5"/><circle cx="50" cy="50" r="12" fill="url(#gg)"/><circle cx="50" cy="50" r="5" fill="#0b1730"/><circle cx="54" cy="46" r="2" fill="#fff"/>`;
+$("#lg").innerHTML=LOGO;$("#lg2").innerHTML=LOGO.replace(/gg/g,"g2");
+
+// storage (falls back to memory if blocked)
+const KEY="gesa_ims_v1";let mem=null;
+const COLL=["users","staff","recruit","leave","deploy","incident","payroll","audit"];
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return mem||Object.fromEntries(COLL.map(c=>[c,[]]))}
+let DB=load();
+function save(){mem=DB;try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(SALT+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const uid=()=>Math.random().toString(36).slice(2,9);
+const now=()=>new Date().toLocaleString("en-PH");
+let ME=null;
+function log(a){DB.audit.unshift({id:uid(),when:now(),user:ME?ME.name:"-",action:a});DB.audit=DB.audit.slice(0,500);save()}
+
+// roles
+const ROLES=["HR Manager","HR Assistant","Accounting","Logistics","Staff","Security Guard"];
+const SIGNUP=["Security Guard","Staff"];const SELF=r=>r==="Security Guard"||r==="Staff";
+const RANKS=["Security Guard","Lady Guard","Security Officer 1","Security Officer 2","Security Officer 3","Detachment Commander","Inspector"];
+const ACCESS={Administrator:"*","HR Manager":["dash","staff","recruit","reqs","leave","report"],"HR Assistant":["dash","recruit","reqs","leave"],Accounting:["dash","payroll","report"],Logistics:["dash","deploy","incident"],"Security Guard":["dash","incident","leave","deploy","payroll","reqs"],Staff:["dash","leave","payroll","reqs"]};
+const POS=["Security Guard","Lady Guard","Security Officer","Detachment Commander","Inspector","Admin Staff"];
+const MODS={
+ users:{t:"User & Access Management",admin:1,f:[{k:"name",l:"Full name",r:1},{k:"username",l:"Username",r:1},{k:"role",l:"Role",o:ROLES},{k:"rank",l:"Rank",o:["",...RANKS]},{k:"password",l:"Password",pw:1},{k:"status",l:"Account status",o:["Active","Pending","Disabled"]}],c:["name","username","role","rank","status"],act:[["Approve","status","Active"],["Disable","status","Disabled"]]},
+ staff:{t:"Staff Management",f:[{k:"name",l:"Full name",r:1},{k:"position",l:"Position",o:POS},{k:"contact",l:"Contact no."},{k:"address",l:"Address"},{k:"hired",l:"Date hired",d:1},{k:"status",l:"Status",o:["Active","Inactive","On Leave"]}],c:["name","position","contact","hired","status"]},
+ recruit:{t:"Recruitment & Requirements",f:[{k:"name",l:"Applicant name",r:1},{k:"contact",l:"Contact no."},{k:"applied",l:"Date applied",d:1},{k:"reqs",l:"Requirements submitted",ch:["NBI Clearance","Police Clearance","Barangay Clearance","Medical Exam","Drug Test","Neuro-psychiatric","Security License","Training Certificate"]},{k:"status",l:"Status",o:["Pending","Interview","Hired","Rejected"]}],c:["name","contact","applied","reqs","status"]},
+ leave:{t:"Leave Management",f:[{k:"name",l:"Employee",r:1,st:1},{k:"type",l:"Leave type",o:["Vacation","Sick","Emergency","Maternity/Paternity"]},{k:"from",l:"From",d:1},{k:"to",l:"To",d:1},{k:"reason",l:"Reason"},{k:"status",l:"Status",o:["Pending","Approved","Rejected"]}],c:["name","type","from","to","status"],act:[["Approve","status","Approved"],["Reject","status","Rejected"]]},
+ deploy:{t:"Deployment Management",f:[{k:"name",l:"Security personnel",r:1,st:1},{k:"client",l:"Client / Post",r:1,cl:1},{k:"shift",l:"Shift",o:["Day (6AM–6PM)","Night (6PM–6AM)","Whole Day"]},{k:"start",l:"Start date",d:1},{k:"status",l:"Status",o:["Deployed","Relieved","Pending"]}],c:["name","client","shift","start","status"]},
+ incident:{t:"Incident Management",f:[{k:"title",l:"Incident",r:1},{k:"post",l:"Station / Client"},{k:"who",l:"Personnel involved"},{k:"date",l:"Date",d:1},{k:"details",l:"Details / Action taken",ta:1},{k:"status",l:"Status",o:["Open","Under Investigation","Resolved"]}],c:["title","post","who","date","status"]},
+ payroll:{t:"Payroll Management",f:[{k:"name",l:"Employee",r:1,st:1},{k:"period",l:"Pay period",r:1},{k:"days",l:"Days worked",n:1},{k:"rate",l:"Daily rate (₱)",n:1},{k:"ded",l:"Deductions (₱)",n:1}],c:["name","period","days","rate","ded","gross","net"],calc:{gross:r=>r.days*r.rate,net:r=>r.days*r.rate-r.ded}}
+};
+const NAV=[["dash","Dashboard"],["users","Users & Access"],["staff","Staff"],["recruit","Recruitment"],["reqs","Requirements"],["leave","Leave"],["deploy","Deployment"],["incident","Incidents"],["payroll","Payroll"],["report","Reports"],["audit","Audit Logs"],["sys","System Info"]];
+const GL={payroll:"My Payslip",deploy:"My Deployment",leave:"My Leave",incident:"My Incidents",reqs:"My Requirements"};
+const nm=n=>ME&&SELF(ME.role)&&GL[n[0]]||n[1];
+const own=(m,r)=>r.owner===ME.id||String(r.name||"").trim().toLowerCase()===ME.name.trim().toLowerCase()||(m==="incident"&&String(r.who||"").toLowerCase().includes(ME.name.toLowerCase()));
+const can=m=>ME&&(ME.role==="Administrator"||m==="sys"||(ACCESS[ME.role]||[]).includes(m));
+
+// login with lockout
+let fails=+(sessionStorage.getItem("f")||0),lockUntil=+(sessionStorage.getItem("l")||0);
+$("#lf").onsubmit=async e=>{e.preventDefault();const er=$("#lerr");er.style.color="";
+ if(Date.now()<lockUntil){er.textContent="Too many attempts. Wait "+Math.ceil((lockUntil-Date.now())/1000)+"s.";return}
+ const u=$("#lu").value.trim().toLowerCase(),p=$("#lp").value;
+ const hu=await hash(u),hp=await hash(p);
+ let user=null;
+ if(hu===AU&&hp===AP)user={name:"Administrator",role:"Administrator"};
+ else{const x=DB.users.find(z=>z.username.toLowerCase()===u&&z.ph===hp);if(x&&x.status==="Pending"){er.textContent="Your account is awaiting administrator approval.";return}
+  if(x&&x.status==="Disabled"){er.textContent="This account has been disabled.";return}
+  if(x)user={id:x.id,name:x.name,role:x.role,rank:x.rank||""}}
+ if(!user){fails++;sessionStorage.setItem("f",fails);if(fails>=5){lockUntil=Date.now()+60000;fails=0;sessionStorage.setItem("l",lockUntil);sessionStorage.setItem("f",0)}er.textContent="Invalid username or password.";return}
+ fails=0;er.textContent="";ME=user;arm();$("#lp").value="";log("Signed in");
+ $("#login").classList.add("hide");$("#app").classList.remove("hide");
+ $("#who").textContent=ME.name+" · "+ME.role+(ME.rank?" ("+ME.rank+")":"");$("#who2").textContent=ME.name+" ("+ME.role+(ME.rank?", "+ME.rank:"")+")";
+ $("#nav").innerHTML=NAV.filter(n=>can(n[0])).map(n=>`<button data-m="${n[0]}">${nm(n)}</button>`).join("");
+ go("dash");
+};
+// sign up (accounts are active immediately)
+$("#lf").insertAdjacentHTML("afterend",`<form class="lbox hide" id="sf" autocomplete="off"><svg id="lg3" width="70" height="70" viewBox="0 0 100 100"></svg><h1>CREATE ACCOUNT</h1><p>Sign up and start using the system right away</p>
+<label for="sn">Full name</label><input id="sn" required>
+<label for="su">Username</label><input id="su" required pattern="[A-Za-z0-9._\\-]{3,}" title="At least 3 letters, numbers, dot, dash or underscore" autocomplete="username">
+<label for="sr">Role</label><select id="sr" style="background:#0b1630;border-color:#2a3b66;color:#fff">${SIGNUP.map(r=>`<option>${r}</option>`).join("")}</select>
+<div id="rkw"><label for="sk">Rank</label><select id="sk" style="background:#0b1630;border-color:#2a3b66;color:#fff">${RANKS.map(r=>`<option>${r}</option>`).join("")}</select><label for="sf2">Proof of rank (PDF or image, max 5 MB)</label><input type="file" id="sf2" accept=".pdf,.jpg,.jpeg,.png"></div>
+<label for="sp">Password (min. 8 characters)</label><input id="sp" type="password" required minlength="8" autocomplete="new-password">
+<label for="sc">Confirm password</label><input id="sc" type="password" required minlength="8" autocomplete="new-password">
+<button class="btn" type="submit">Sign up</button><div id="serr" style="font-size:13px;min-height:18px;margin-top:10px;text-align:center;color:#ff8a7a"></div>
+<p style="margin:10px 0 0;text-align:center;font-size:13px;color:#9aa7c4">Already registered? <a href="#" id="tosi" style="color:#e8c55b">Sign in</a></p></form>`);
+$("#lg3").innerHTML=LOGO.replace(/gg/g,"g3");
+function syncRank(){$("#rkw").classList.toggle("hide",$("#sr").value!=="Security Guard")}
+$("#sr").onchange=syncRank;
+const swap=s=>{$("#lf").classList.toggle("hide",s);$("#sf").classList.toggle("hide",!s);$("#serr").textContent="";$("#lerr").style.color="#ff8a7a";syncRank()};
+$("#tosu").onclick=e=>{e.preventDefault();swap(true)};$("#tosi").onclick=e=>{e.preventDefault();swap(false)};
+$("#sf").onsubmit=async e=>{e.preventDefault();const er=$("#serr"),n=$("#sn").value.trim(),u=$("#su").value.trim(),p=$("#sp").value;
+ if(p!==$("#sc").value){er.textContent="Passwords do not match.";return}
+ if((await hash(u.toLowerCase()))===AU||DB.users.some(x=>x.username.toLowerCase()===u.toLowerCase())){er.textContent="That username is already taken.";return}
+ const sg=$("#sr").value==="Security Guard",pf=$("#sf2").files[0],nid=uid();
+ if(sg){if(!pf){er.textContent="Upload proof of your rank.";return}if(pf.size>5242880){er.textContent="The proof file is larger than 5 MB.";return}
+  try{await fput({id:uid(),rid:nid,req:"Proof of rank",name:pf.name,type:pf.type,size:pf.size,when:now(),blob:pf})}catch(x){er.textContent="Could not save the proof file in this browser.";return}}
+ DB.users.unshift({id:nid,name:n,username:u,role:$("#sr").value,rank:sg?$("#sk").value:"",ph:await hash(p),status:"Active"});ensurePay();
+ log("New account created: "+u);save();e.target.reset();swap(false);
+ const l=$("#lerr");l.style.color="#7fdc9b";l.textContent="Account created. You can sign in now."};
+function addShow(root){root.querySelectorAll("input[type=password]").forEach(i=>{if(i.dataset.sh)return;i.dataset.sh=1;const l=document.createElement("label");l.className="sh";l.innerHTML="<input type=checkbox> Show password";l.querySelector("input").onchange=e=>{i.type=e.target.checked?"text":"password"};i.insertAdjacentElement("afterend",l)})}
+function signout(msg){if(!ME)return;document.querySelectorAll(".sh input").forEach(c=>{c.checked=false;c.dispatchEvent(new Event("change"))});log(msg?"Auto sign-out (inactive)":"Signed out");ME=null;clearTimeout(idle);$("#modal").classList.add("hide");$("#app").classList.add("hide");$("#login").classList.remove("hide");if(msg){const l=$("#lerr");l.style.color="#9aa7c4";l.textContent=msg}}
+$("#out").onclick=()=>signout();
+addShow(document);
+let idle;function arm(){clearTimeout(idle);if(ME)idle=setTimeout(()=>signout("You were signed out after 15 minutes of inactivity."),9e5)}
+["click","keydown","touchstart"].forEach(ev=>addEventListener(ev,arm,{passive:true}));
+function toast(t){const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+try{const t=localStorage.getItem("gesa_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
+$("#theme").onclick=()=>{const d=document.documentElement,cur=d.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),t=cur==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("gesa_theme",t)}catch(e){}};
+
+$("#nav").onclick=e=>{const m=e.target.dataset.m;if(m){go(m);$("#side").classList.remove("open")}};
+$("#mb").onclick=()=>$("#side").classList.toggle("open");
+
+let cur="dash",q="";
+function go(m){if(!can(m))return;cur=m;q="";[...$("#nav").children].forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+ $("#title").textContent=nm(NAV.find(n=>n[0]===m)||[]);
+ ({dash,report,audit,sys,reqs}[m]||(()=>table(m)))();}
+function dash(){
+ if(SELF(ME.role)){$("#view").innerHTML=`<div class="card"><b>Welcome, ${esc(ME.name)}.</b><p style="color:var(--mut);margin:6px 0 0">${ME.rank?"Rank: "+esc(ME.rank)+". ":""}Use the menu to file leave, report incidents, upload your requirements, and see your deployment and payslip.</p></div>`;return}
+ const a=DB.staff.filter(s=>s.status==="Active").length,d=DB.deploy.filter(s=>s.status==="Deployed").length;
+ const st=[["Active staff",a],["Deployed guards",d],["Applicants",DB.recruit.filter(r=>r.status!=="Hired"&&r.status!=="Rejected").length],["Pending leave",DB.leave.filter(l=>l.status==="Pending").length],["Open incidents",DB.incident.filter(i=>i.status!=="Resolved").length]];
+ $("#view").innerHTML=`<div class="grid">${st.map(s=>`<div class="card stat"><b>${s[1]}</b><span>${s[0]}</span></div>`).join("")}</div>
+ <div class="card"><b>${new Date().getHours()<12?"Good morning":new Date().getHours()<18?"Good afternoon":"Good evening"}, ${esc(ME.name)}.</b><p style="color:var(--mut);margin:6px 0 0">${new Date().toLocaleDateString("en-PH",{weekday:"long",year:"numeric",month:"long",day:"numeric"})}</p></div>
+ ${ME.role==="Administrator"&&DB.users.some(u=>u.status==="Pending")?`<div class="note" style="margin-top:14px"><b>${DB.users.filter(u=>u.status==="Pending").length} sign-up request(s) waiting.</b> <a href="#" data-q="users">Review in Users & Access</a></div>`:""}
+ <div class="grid2"><div class="card"><b>Quick add</b><div class="qa">${NAV.filter(n=>can(n[0])&&MODS[n[0]]).map(n=>`<button class="btn s sm" data-q="${n[0]}">+ ${n[1]}</button>`).join("")}</div></div>
+ <div class="card"><b>Recent activity</b>${DB.audit.length?`<ul class="act">${DB.audit.slice(0,6).map(a=>`<li>${esc(a.action)}<span>${esc(a.when)}</span></li>`).join("")}</ul>`:'<p class="empty">Activity will appear here once records are added.</p>'}</div></div>`;
+ $("#view").onclick=e=>{const m=e.target.dataset.q;if(!m)return;e.preventDefault();go(m);if(e.target.tagName==="BUTTON")form(m)}}
+function cell(m,r,k){const M=MODS[m];
+ if(M.calc&&M.calc[k])return "₱"+M.calc[k](r).toLocaleString("en-PH",{minimumFractionDigits:2});
+ const v=r[k];if(k==="reqs")return (v||[]).length+" / "+M.f.find(f=>f.k==="reqs").ch.length;
+ if(k==="status"){const c=/Active|Approved|Hired|Deployed|Resolved/.test(v)?"g":/Reject|Inactive|Open|Relieved|Disabled/.test(v)?"r":"y";return `<span class="tag ${c}">${esc(v)}</span>`}
+ if(M.f.find(f=>f.k===k&&f.n))return "₱"+(+v||0).toLocaleString("en-PH");return esc(v)}
+function table(m){const G=SELF(ME.role),M=MODS[m];let rows=DB[m].filter(r=>JSON.stringify(r).toLowerCase().includes(q.toLowerCase())&&(!G||own(m,r)));
+ const lab=k=>(M.f.find(f=>f.k===k)||{l:k[0].toUpperCase()+k.slice(1)}).l;
+ $("#view").innerHTML=`<div class="card"><div class="bar2"><input id="sq" placeholder="Search…" value="${esc(q)}">${!G||m==="incident"||m==="leave"?'<button class="btn" id="add">+ Add record</button>':""}<span class="who" style="align-self:center">${rows.length} of ${G?rows.length:DB[m].length} records</span></div>
+ <div class="tw"><table><thead><tr>${M.c.map(k=>`<th>${lab(k)}</th>`).join("")}<th></th></tr></thead><tbody>${rows.map(r=>`<tr>${M.c.map(k=>`<td>${cell(m,r,k)}</td>`).join("")}<td>${(G?[]:M.act||[]).map((a,i)=>`<button class="btn s sm" data-a="${i}" data-id="${r.id}">${a[0]}</button>`).join(" ")} ${m==="recruit"?`<button class="btn s sm" data-f="${r.id}">Files</button> `:""}${G&&!(m==="incident"||(m==="leave"&&r.status==="Pending"))?"":`<button class="btn s sm" data-e="${r.id}">Edit</button>`} ${G?"":`<button class="btn d sm" data-x="${r.id}">Delete</button>`}</td></tr>`).join("")}</tbody></table></div>
+ ${rows.length?"":'<div class="empty">No records yet. Select “Add record” to create the first one.</div>'}${m==="payroll"&&rows.length?`<p style="text-align:right;margin:12px 0 0"><b>Total net pay: ₱${rows.reduce((s,r)=>s+r.days*r.rate-r.ded,0).toLocaleString("en-PH",{minimumFractionDigits:2})}</b></p>`:""}</div>`;
+ $("#sq").oninput=e=>{q=e.target.value;const p=e.target.selectionStart;table(m);const n=$("#sq");n.focus();n.setSelectionRange(p,p)};
+ if($("#add"))$("#add").onclick=()=>form(m);
+ $("#view").onclick=e=>{const t=e.target,id=t.dataset.e||t.dataset.x||t.dataset.id||t.dataset.f;if(!id)return;if(t.dataset.f){const a=DB.recruit.find(x=>x.id===id)||{};return files(id,a.name,a,()=>table("recruit"))}
+  if(t.dataset.e)form(m,id);
+  if(t.dataset.x&&confirm("Delete this record and any uploaded files?")){if(m==="recruit")fdelAll(id).catch(()=>{});if(m==="users"){DB.payroll=DB.payroll.filter(p=>p.owner!==id);fdelAll(id).catch(()=>{})}DB[m]=DB[m].filter(r=>r.id!==id);log("Deleted from "+M.t);save();table(m);toast("Record deleted")}
+  if(t.dataset.a){const a=M.act[t.dataset.a],r=DB[m].find(r=>r.id===id);r[a[1]]=a[2];log(a[0]+" in "+M.t);save();table(m)}}}
+function form(m,id){const G=SELF(ME.role),M=MODS[m],r=id?DB[m].find(x=>x.id===id):{};
+ const sn=[...new Set(DB.staff.map(s=>s.name).concat(DB.users.filter(u=>SELF(u.role)).map(u=>u.name)))];
+ const inp=f=>{const v=r[f.k]??"",n=`name="${f.k}"`;
+  if(G&&f.k==="name")return `<input name="name" value="${esc(ME.name)}" readonly>`;
+  if(f.cl)return `<input ${n} list="cl" value="${esc(v)}" required><datalist id="cl">${CLIENTS.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>`;
+  if(f.ch)return `<div class="checks">${f.ch.map(c=>`<label><input type="checkbox" name="${f.k}" value="${esc(c)}" ${(r[f.k]||[]).includes(c)?"checked":""}>${c}</label>`).join("")}</div>`;
+  if(f.o)return `<select ${n}>${f.o.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("")}</select>`;
+  if(f.st&&sn.length)return `<input ${n} list="sl" value="${esc(v)}" ${f.r?"required":""}><datalist id="sl">${sn.map(s=>`<option value="${esc(s)}">`).join("")}</datalist>`;
+  if(f.ta)return `<textarea ${n} rows="3">${esc(v)}</textarea>`;
+  if(f.pw)return `<input ${n} type="password" ${id?'placeholder="Leave blank to keep"':"required"} minlength="8">`;
+  return `<input ${n} type="${f.d?"date":f.n?"number":"text"}" ${f.n?'min="0" step="any"':""} value="${esc(v)}" ${f.r?"required":""}>`};
+ $("#mc").innerHTML=`<h3 style="margin-top:0">${id?"Edit":"Add"} · ${M.t}</h3><form id="rf">${M.f.filter(f=>!(G&&f.k==="status")).map(f=>`<label>${f.l}</label>${inp(f)}`).join("")}<div style="display:flex;gap:8px;margin-top:18px;justify-content:flex-end"><button type="button" class="btn s" id="cx">Cancel</button><button class="btn">Save</button></div></form>`;
+ $("#modal").classList.remove("hide");addShow($("#mc"));$("#cx").onclick=()=>$("#modal").classList.add("hide");
+ $("#rf").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),o=id?r:{id:uid()};
+  for(const f of M.f){if(G&&f.k==="status")continue;if(f.ch)o[f.k]=fd.getAll(f.k);else if(f.pw){const p=fd.get(f.k);if(p)o.ph=await hash(p)}else o[f.k]=f.n?+fd.get(f.k)||0:fd.get(f.k).trim()}
+  if(G){o.owner=ME.id;if(!id)o.status=m==="leave"?"Pending":"Open"}
+  if(m==="users"&&DB.users.some(u=>u.id!==o.id&&u.username.toLowerCase()===o.username.toLowerCase())){alert("Username already exists.");return}
+  if(!id)DB[m].unshift(o);if(m==="users"){ensurePay();DB.payroll.forEach(p=>{if(p.owner===o.id)p.name=o.name})}log((id?"Updated ":"Added ")+M.t+" record");save();$("#modal").classList.add("hide");table(m);toast("Record saved")}}
+// uploaded files (IndexedDB)
+const FDB=()=>new Promise((ok,no)=>{const q=indexedDB.open("gesa_files",1);q.onupgradeneeded=()=>q.result.createObjectStore("f",{keyPath:"id"}).createIndex("rid","rid");q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const fx=(db,mode,fn)=>new Promise((ok,no)=>{const t=db.transaction("f",mode),r=fn(t.objectStore("f"));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)});
+const flist=async rid=>fx(await FDB(),"readonly",s=>s.index("rid").getAll(rid));
+const fput=async o=>fx(await FDB(),"readwrite",s=>s.put(o));
+const fdel=async id=>fx(await FDB(),"readwrite",s=>s.delete(id));
+async function fdelAll(rid){for(const f of await flist(rid))await fdel(f.id)}
+async function files(rid,nm,tick,after){const a={name:nm},ch=MODS.recruit.f.find(f=>f.k==="reqs").ch;let list;
+ try{list=await flist(rid)}catch(e){alert("File storage is not available in this browser.");return}
+ const kb=n=>n>1048576?(n/1048576).toFixed(1)+" MB":Math.ceil(n/1024)+" KB";
+ $("#mc").innerHTML=`<h3 style="margin-top:0">Files · ${esc(a.name)}</h3>
+ ${list.length?`<div class="tw"><table><thead><tr><th>Requirement</th><th>File</th><th>Size</th><th>Status</th><th></th></tr></thead><tbody>${list.map(f=>`<tr><td>${esc(f.req)}</td><td>${esc(f.name)}</td><td>${kb(f.size)}</td><td><span class="tag ${{Validated:"g",Rejected:"r"}[f.status]||"y"}">${f.status||"Pending"}</span>${f.by?`<br><small style="color:var(--mut)">${esc(f.by)}</small>`:""}</td><td>${SELF(ME.role)?"":`<button class="btn s sm" data-v="${f.id}">Validate</button> <button class="btn s sm" data-j="${f.id}">Reject</button> `}<button class="btn s sm" data-o="${f.id}">Open</button> <button class="btn s sm" data-d="${f.id}">Download</button> <button class="btn d sm" data-r="${f.id}">Remove</button></td></tr>`).join("")}</tbody></table></div>`:'<p class="empty">No files yet. Choose a requirement and upload the document.</p>'}
+ <label>Requirement</label><select id="fr">${ch.map(c=>`<option>${c}</option>`).join("")}<option>Other</option></select>
+ <label>File (PDF, image or Word, max 5 MB each)</label><input type="file" id="fi" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+ <div style="display:flex;gap:8px;margin-top:18px;justify-content:flex-end"><button class="btn s" id="cx">Close</button><button class="btn" id="up">Upload</button></div>`;
+ $("#modal").classList.remove("hide");$("#cx").onclick=()=>{$("#modal").classList.add("hide");after&&after()};
+ $("#up").onclick=async()=>{const fs=[...$("#fi").files];if(!fs.length){alert("Choose at least one file.");return}
+  const big=fs.find(f=>f.size>5242880);if(big){alert(big.name+" is larger than 5 MB.");return}
+  const req=$("#fr").value;try{for(const f of fs)await fput({id:uid(),rid,req,name:f.name,type:f.type,size:f.size,when:now(),status:"Pending",blob:f})}catch(e){alert("Could not save the file. Browser storage may be full or blocked.");return}
+  if(tick&&ch.includes(req)&&!(tick.reqs||[]).includes(req)){tick.reqs=(tick.reqs||[]).concat(req);save()}
+  log("Uploaded "+fs.length+" file(s) for "+a.name);toast("Uploaded");files(rid,nm,tick,after)};
+ $("#mc").onclick=async e=>{const t=e.target,f=list.find(x=>x.id===(t.dataset.o||t.dataset.d||t.dataset.r||t.dataset.v||t.dataset.j));if(!f)return;
+  if(t.dataset.v||t.dataset.j){if(SELF(ME.role))return;f.status=t.dataset.v?"Validated":"Rejected";f.by=ME.name;f.vwhen=now();await fput(f);log(f.status+" "+f.req+" of "+a.name);toast(f.status);files(rid,nm,tick,after);return}
+  if(t.dataset.r){if(confirm("Remove "+f.name+"?")){await fdel(f.id);log("Removed a file for "+a.name);files(rid,nm,tick,after)}return}
+  const u=URL.createObjectURL(f.blob);if(t.dataset.o)window.open(u,"_blank");else{const l=document.createElement("a");l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove()}setTimeout(()=>URL.revokeObjectURL(u),6e4)}}
+async function reqs(){const G=SELF(ME.role),ch=MODS.recruit.f.find(f=>f.k==="reqs").ch;
+ try{if(G){const l=await flist(ME.id);
+  $("#view").innerHTML=`<div class="card"><div class="bar2"><button class="btn" id="ru">Upload files</button></div><div class="tw"><table><thead><tr><th>Requirement</th><th>Status</th></tr></thead><tbody>${ch.map(c=>{const x=l.filter(f=>f.req===c),v=x.some(f=>f.status==="Validated"),p=x.some(f=>!f.status||f.status==="Pending"),t=!x.length?["Missing","y"]:v?["Validated","g"]:p?["Pending review","y"]:["Rejected","r"];return `<tr><td>${c}</td><td><span class="tag ${t[1]}">${t[0]}</span></td></tr>`}).join("")}</tbody></table></div></div>`;
+  $("#ru").onclick=()=>files(ME.id,ME.name,null,reqs)}
+ else{const us=DB.users.filter(u=>SELF(u.role)),cn={};for(const u of us)cn[u.id]=await flist(u.id);
+  $("#view").innerHTML=`<div class="card"><div class="tw"><table><thead><tr><th>Name</th><th>Rank</th><th>Files</th><th></th></tr></thead><tbody>${us.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.rank)}</td><td>${cn[u.id].length} uploaded, ${cn[u.id].filter(f=>f.status==="Validated").length} validated</td><td><button class="btn s sm" data-u="${u.id}">Files</button></td></tr>`).join("")}</tbody></table></div>${us.length?"":'<div class="empty">No Security Guard accounts yet.</div>'}</div>`;
+  $("#view").onclick=e=>{const u=us.find(x=>x.id===e.target.dataset.u);if(u)files(u.id,u.name,null,reqs)}}
+ }catch(e){$("#view").innerHTML='<div class="card empty">File storage is not available in this browser.</div>'}}
+function counts(arr,k){const c={};arr.forEach(x=>c[x[k]]=(c[x[k]]||0)+1);return c}
+function chart(t,c){const mx=Math.max(1,...Object.values(c));const e=Object.entries(c);
+ return `<div class="card"><b>${t}</b><div style="margin-top:10px">${e.length?e.map(([k,v])=>`<div style="font-size:13px;display:flex;justify-content:space-between"><span>${esc(k)}</span><b>${v}</b></div><div class="bar"><i style="width:${v/mx*100}%"></i></div>`).join(""):'<span class="empty">No data</span>'}</div></div>`}
+function report(){const pay=DB.payroll.reduce((s,r)=>s+(r.days*r.rate-r.ded),0);
+ $("#view").innerHTML=`<div class="bar2"><button class="btn" onclick="print()">Print report</button></div><div class="grid">
+ <div class="card stat"><b>${DB.staff.length}</b><span>Total employees</span></div><div class="card stat"><b>${DB.deploy.length}</b><span>Deployment records</span></div><div class="card stat"><b>₱${pay.toLocaleString("en-PH")}</b><span>Total net payroll</span></div></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${chart("Staff by status",counts(DB.staff,"status"))}${chart("Applicants by status",counts(DB.recruit,"status"))}${chart("Leave by status",counts(DB.leave,"status"))}${chart("Deployment by client",counts(DB.deploy,"client"))}${chart("Incidents by status",counts(DB.incident,"status"))}</div>`}
+function audit(){$("#view").innerHTML=`<div class="card"><div class="tw"><table><thead><tr><th>When</th><th>User</th><th>Action</th></tr></thead><tbody>${DB.audit.map(a=>`<tr><td>${a.when}</td><td>${esc(a.user)}</td><td>${esc(a.action)}</td></tr>`).join("")}</tbody></table></div></div>`}
+function sys(){const adm=ME.role==="Administrator";
+$("#view").innerHTML=`<div class="card"><h3 style="margin-top:0">Golden Eye Security Agency Company Inc.</h3><p>Integrated Management System for the agency in Santo Tomas, Batangas, serving since 1999.</p>
+<b>Modules</b><ul class="mods"><li>User & Access Management</li><li>Staff Management</li><li>Recruitment & Requirements</li><li>Leave Management</li><li>Deployment Management</li><li>Incident Management</li><li>Payroll Management</li><li>Reports and Audit Logs</li></ul>
+<b style="display:block;margin-top:14px">Limitations</b><ul class="mods" style="columns:1"><li>Only the administrator and authorized users can sign in. Security personnel do not have access.</li><li>Data is encoded manually, so reports are only as accurate as what is entered.</li><li>No SMS alerts, and no link to CCTV, biometric scanners, alarms or radios.</li></ul>
+<p style="color:var(--mut);margin-bottom:0">Prepared by BSCS students of Tanauan Institute Incorporated for Software Engineering 1, November 2026.</p></div>
+${adm?`<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Backup and restore</h3><p style="color:var(--mut)">Records are saved only in this browser. Uploaded recruitment files are stored separately and are not part of the backup. Download a backup regularly, and keep the file private because it contains account data.</p><div class="qa"><button class="btn" id="bk">Download backup</button><button class="btn s" id="rs">Restore from backup</button><input type="file" id="rf2" accept=".json,application/json" class="hide"></div></div>`:""}`;
+if(adm){$("#bk").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(DB)],{type:"application/json"}));a.download="goldeneye-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();log("Downloaded backup");toast("Backup downloaded")};
+$("#rs").onclick=()=>$("#rf2").click();
+$("#rf2").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!COLL.every(c=>Array.isArray(d[c])))throw 0;if(!confirm("Replace all current records with this backup?"))return;DB=d;save();log("Restored backup");toast("Backup restored");go("dash")}catch(x){alert("This file is not a valid Golden Eye backup.")}}}}
+const CLIENTS=["Bayanihan Mall – Santo Tomas, Batangas","Sampaguita Heights Subdivision – Tanauan, Batangas","Silangan Industrial Park – Calamba, Laguna","Mabuhay Cold Storage – Lipa City, Batangas","Palmera Tower Condominium – Makati City","Tagumpay Rural Bank – Batangas City","Luntian Resort & Spa – Taal, Batangas","Santa Clara Medical Center – San Pablo, Laguna"];
+function ensurePay(){let c=0;DB.users.forEach(u=>{if(!DB.payroll.some(p=>p.owner===u.id)){DB.payroll.push({id:uid(),owner:u.id,name:u.name,period:"Not set",days:0,rate:0,ded:0});c=1}});if(c)save()}
+// sample data (fictional names and clients; all sample accounts use password Demo@1234)
+function seed(){if(DB.seeded)return;DB.seeded=1;
+ const H="878ad8769e562aa313e44493fdc06935d8d90bf078156cca0153a2ebc6ae765f",AD=["Brgy. Poblacion, Santo Tomas, Batangas","Brgy. Darasa, Tanauan, Batangas","Brgy. Halang, Calamba, Laguna","Brgy. Sabang, Lipa City, Batangas","Brgy. Bagong Pook, Rosario, Batangas"],SH=["Day (6AM–6PM)","Night (6PM–6AM)","Whole Day"],
+ RT={"HR Manager":1100,"HR Assistant":780,Accounting:900,Logistics:820,Staff:680,"Security Guard":610},
+ U=[["Maria Cristina Reyes","hr.reyes","HR Manager",""],["Jonathan Dela Cruz","hr.delacruz","HR Assistant",""],["Angelica Santos","acct.santos","Accounting",""],["Ramon Bautista","log.bautista","Logistics",""],["Lorna Villanueva","staff.villanueva","Staff",""],["Mark Anthony Tolentino","staff.tolentino","Staff",""],["Juan Dela Peña","sg.delapena","Security Guard","Security Guard"],["Gloria Mendoza","sg.mendoza","Security Guard","Lady Guard"],["Roberto Macaraeg","sg.macaraeg","Security Guard","Security Officer 1"],["Eduardo Manalo","sg.manalo","Security Guard","Security Officer 2"],["Rizalito Aquino","sg.aquino","Security Guard","Security Officer 3"],["Noel Carandang","sg.carandang","Security Guard","Detachment Commander"],["Ernesto Magsino","sg.magsino","Security Guard","Inspector"]];let g=0;
+ U.forEach((a,i)=>{if(DB.users.some(x=>x.username.toLowerCase()===a[1]))return;const id=uid();
+  DB.users.push({id,name:a[0],username:a[1],role:a[2],rank:a[3],ph:H,status:"Active"});
+  DB.staff.push({id:uid(),name:a[0],position:a[3]?a[3].replace(/ \d$/,""):"Admin Staff",contact:"0917 "+(100+i*37)+" "+(4000+i*113),address:AD[i%5],hired:`${2020+i%5}-0${1+i%9}-1${i%9}`,status:"Active"});
+  DB.payroll.push({id:uid(),owner:id,name:a[0],period:"Nov 16–30, 2026",days:11+i%3,rate:RT[a[2]],ded:350+i*40});
+  if(a[2]==="Security Guard"){DB.deploy.push({id:uid(),name:a[0],client:CLIENTS[g%8],shift:SH[g%3],start:`2026-0${1+g%9}-01`,status:"Deployed"});g++}});
+ DB.leave.push({id:uid(),name:"Juan Dela Peña",type:"Sick",from:"2026-12-02",to:"2026-12-04",reason:"Flu, with medical certificate",status:"Pending"},{id:uid(),name:"Lorna Villanueva",type:"Vacation",from:"2026-12-23",to:"2026-12-27",reason:"Family trip to Bicol",status:"Approved"});
+ DB.incident.push({id:uid(),title:"Attempted trespassing at rear gate",post:CLIENTS[2],who:"Roberto Macaraeg",date:"2026-11-18",details:"Person turned away and logged. No damage.",status:"Resolved"},{id:uid(),title:"False fire alarm in lobby",post:CLIENTS[4],who:"Eduardo Manalo",date:"2026-11-24",details:"Building admin informed. Alarm panel to be checked.",status:"Under Investigation"});
+ DB.recruit.push({id:uid(),name:"Carlo Jose Panganiban",contact:"0928 311 4520",applied:"2026-11-20",reqs:["NBI Clearance","Barangay Clearance","Medical Exam"],status:"Interview"},{id:uid(),name:"Beverly Anne Umali",contact:"0915 902 7731",applied:"2026-11-22",reqs:["NBI Clearance","Police Clearance"],status:"Pending"});
+ save()}
+// sample sign-in / sign-out history for the sample accounts (Nov 25-27, 2026)
+function seedAudit(){if(DB.auditSeeded)return;const us=DB.users.filter(u=>u.ph==="878ad8769e562aa313e44493fdc06935d8d90bf078156cca0153a2ebc6ae765f");if(!us.length)return;DB.auditSeeded=1;const rows=[];
+ us.forEach((u,i)=>{const sh=(DB.deploy.find(d=>d.name===u.name)||{}).shift||"";
+  [25,26,27].forEach(d=>{const m1=(i*7+d*3)%12,m2=(i*5+d*2)%12;let a=[8,m1],b=[17,m2],nx=0;
+   if(sh.startsWith("Day")||sh.startsWith("Whole")){a=[5,50+m1%9];b=[18,m2]}
+   if(sh.startsWith("Night")){a=[17,50+m1%9];b=[6,m2];nx=1}
+   const t1=new Date(2026,10,d,a[0],a[1]),t2=new Date(2026,10,d+nx,b[0],b[1]);
+   rows.push({id:uid(),when:t1.toLocaleString("en-PH"),user:u.name,action:"Signed in",ts:+t1},{id:uid(),when:t2.toLocaleString("en-PH"),user:u.name,action:"Signed out",ts:+t2})})});
+ rows.sort((x,y)=>y.ts-x.ts).forEach(r=>delete r.ts);DB.audit=DB.audit.concat(rows);save()}
+seed();seedAudit();ensurePay();
+</script>
+</body>
+</html>
